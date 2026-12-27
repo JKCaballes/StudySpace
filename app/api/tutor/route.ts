@@ -8,7 +8,7 @@ export async function POST(req: NextRequest) {
   if (!apiKey) return NextResponse.json({ error: "Nova is not connected yet. Add GEMINI_API_KEY to Vercel Environment Variables." }, { status: 503 });
   if (!supabaseUrl || !supabaseKey) return NextResponse.json({ error: "StudySpace authentication is not configured." }, { status: 503 });
 
-  const token = req.headers.get("authorization")?.replace(/^Bearer\\s+/i, "");
+  const token = req.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
   if (!token) return NextResponse.json({ error: "Please sign in to use Nova." }, { status: 401 });
 
   try {
