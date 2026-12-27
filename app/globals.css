@@ -200,3 +200,13 @@
 .subject-card-back{z-index:1;opacity:0;transform:rotateY(-90deg)!important;}
 .subject-card-flip-inner.is-flipped .subject-card-front{opacity:0;transform:rotateY(90deg)!important;z-index:1;}
 .subject-card-flip-inner.is-flipped .subject-card-back{opacity:1;transform:rotateY(0deg)!important;z-index:2;}
+
+/* Final flashcard correction: swap readable faces; never mirror the answer text. */
+.subject-card-flip-inner{transform:none!important;transition:none!important;}
+.subject-card-face{transform:none!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important;transition:opacity .18s ease,filter .3s ease!important;}
+.subject-card-front{display:flex!important;opacity:1!important;visibility:visible!important;pointer-events:auto;}
+.subject-card-back{display:none!important;opacity:0!important;visibility:hidden!important;}
+.subject-card-flip-inner.is-flipped .subject-card-front{display:none!important;opacity:0!important;visibility:hidden!important;}
+.subject-card-flip-inner.is-flipped .subject-card-back{display:flex!important;opacity:1!important;visibility:visible!important;filter:none!important;}
+.subject-card-flip-inner.is-flipped{animation:flashcard-face-swap .42s ease both;}
+@keyframes flashcard-face-swap{0%{transform:scaleX(1)}45%{transform:scaleX(.94)}100%{transform:scaleX(1)}}
