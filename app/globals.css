@@ -79,3 +79,9 @@
 /* Native button reset so every study buddy can be selected with mouse, touch, or keyboard. */
 .ss-avatar-tile{font-family:inherit;line-height:normal;}
 .ss-avatar-tile:focus-visible{outline:3px solid #b98be8;outline-offset:3px;}
+
+/* Shared home link used by onboarding, auth, and dashboard headers. */
+.brand-home-link{color:inherit;text-decoration:none;cursor:pointer;}
+.brand-home-link:hover{filter:brightness(1.04);}
+.brand-home-link:focus-visible{outline:3px solid #b99ce8;outline-offset:5px;border-radius:10px;}
+.ss-onboarding-error{margin:12px 0 0;padding:10px 12px;border:1px solid #f0c3ce;border-radius:10px;background:#fff4f6;color:#a33d59;font-size:12px;line-height:1.5;}
