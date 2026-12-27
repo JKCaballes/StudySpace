@@ -35,3 +35,22 @@
 @media(min-width:1500px){.ss-onboarding-grid{gap:18px}.profile-panel,.avatar-panel{padding:27px 30px}.ss-avatar-choice{min-height:132px}.ss-gallery{padding:22px 18px}}
 @media(max-width:1050px){.ss-onboarding-grid{grid-template-columns:1fr 1fr}.ss-gallery{grid-column:1/-1}.ss-gallery-grid{grid-template-columns:repeat(7,minmax(0,1fr))}.ss-gallery-grid button{font-size:30px}.ss-header{grid-template-columns:1fr 1fr}.header-deco{display:none}}
 @media(max-width:650px){.redesign-onboarding{padding:14px 10px}.ss-header{display:flex;flex-wrap:wrap;justify-content:center;margin-bottom:14px}.ss-header .brand{font-size:21px}.ss-steps{order:2;width:100%;margin:5px 0 8px}.ss-onboarding-grid{grid-template-columns:1fr}.ss-gallery{grid-column:auto;order:3}.ss-gallery-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.profile-panel,.avatar-panel{padding:20px 16px}.ss-avatar-choice{min-height:95px}.ss-avatar-choice>span{font-size:37px}.avatar-panel .onboarding-actions{gap:8px}.avatar-panel .onboarding-actions .primary{padding:10px 13px}.ss-developer{margin-top:5px}}
+
+/* Generated chibi artwork used for profile avatars and the shuffle preview */
+.generated-avatar{display:inline-block;width:64px;height:64px;flex:0 0 auto;background-image:url('/avatar-sheet.webp');background-repeat:no-repeat;background-size:700% 300%;background-position:0 0;border-radius:18px;image-rendering:auto;filter:drop-shadow(0 4px 5px #6f4a8c22)}
+.profile-mascot .generated-avatar{width:74px;height:74px;border-radius:20px}
+.mini-generated-avatar{width:34px;height:34px;border-radius:50%;vertical-align:middle;background-size:700% 300%}
+.ss-single-step{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:100vh}
+.ss-single-step .ss-header{width:100%}
+.ss-single-panel{width:min(680px,100%);min-height:570px;margin:24px auto 0;padding:34px clamp(22px,4vw,52px);display:flex;flex-direction:column;justify-content:flex-start}
+.ss-single-panel.profile-panel{max-width:650px}
+.ss-single-panel.avatar-panel{align-items:center;justify-content:center;max-width:680px}
+.ss-single-panel .profile-mascot{float:none;margin:6px auto 12px;width:88px;height:88px;border-radius:26px;display:grid;place-items:center;background:linear-gradient(145deg,#ffe5f2,#e9d8ff)}
+.ss-single-panel .profile-panel h2{margin-top:8px}
+.ss-random-avatar{width:190px;height:190px;margin:18px auto 12px;border:2px solid #e4c6f6;border-radius:42px;background:linear-gradient(145deg,#f6eaff,#fff5fb);display:grid;place-items:center;box-shadow:0 14px 35px #9a67c51c,inset 0 0 0 7px #ffffffa8}
+.ss-random-avatar .generated-avatar{width:154px;height:154px;border-radius:30px}
+.ss-random-name{color:#5c347e;font-size:18px;margin:0 0 14px}
+.ss-shuffle-button{border:0;border-radius:28px;padding:13px 28px;color:#fff;font-size:13px;font-weight:800;background:linear-gradient(100deg,#b36be7,#8d4bd9);box-shadow:0 5px 0 #e1c3f2,0 9px 18px #9956cf33}
+.ss-small-note{font-size:11px;color:#9a80aa;margin:15px 0 24px}
+.ss-single-panel .onboarding-actions{width:100%;margin-top:auto;padding-top:24px}
+@media(max-width:650px){.ss-single-panel{margin-top:10px;min-height:0;padding:24px 18px}.ss-single-panel.avatar-panel{min-height:570px}.ss-random-avatar{width:160px;height:160px}.ss-random-avatar .generated-avatar{width:128px;height:128px}.generated-avatar{width:58px;height:58px}}
