@@ -8,22 +8,11 @@ const nav: {name:Tab;icon:string}[] = [{name:"Overview",icon:"⌂"},{name:"My Su
 const sampleSubjects = [{name:"Mathematics",color:"violet",tag:"MATH"},{name:"Computer Science",color:"blue",tag:"CS"},{name:"English",color:"pink",tag:"ENG"}];
 const animalAvatars=[{key:"star-mage",name:"Star Mage",sprite:12},{key:"moon-scholar",name:"Moon Scholar",sprite:13},{key:"blossom",name:"Blossom",sprite:14},{key:"fox-spirit",name:"Fox Spirit",sprite:15},{key:"ninja-cat",name:"Ninja Cat",sprite:16},{key:"sky-adventurer",name:"Sky Adventurer",sprite:17},{key:"crystal-witch",name:"Crystal Witch",sprite:18},{key:"cloud-guardian",name:"Cloud Guardian",sprite:19},{key:"music-idol",name:"Music Idol",sprite:20}];
 const avatarBgPosition=(index:number)=>`${(index%7)/6*100}% ${Math.floor(index/7)/2*100}%`;
-const avatarStyle=(index:number)=>{
- const scenes=[
-  "linear-gradient(145deg,#f8c9df,#a78be8)",
-  "linear-gradient(145deg,#d9b88f,#725a9d)",
-  "linear-gradient(145deg,#a9d9f5,#7b9de0)",
-  "linear-gradient(145deg,#ffc78d,#d88eb2)",
-  "linear-gradient(145deg,#1e315f,#7762b8)",
-  "linear-gradient(145deg,#d9e9ad,#77b7a2)",
-  "linear-gradient(145deg,#f7c2a6,#8c78ce)"
- ];
- return {backgroundImage:`url('/avatar-sheet.webp'),${scenes[index%scenes.length]}`,backgroundSize:"700% 300%,cover",backgroundPosition:`${avatarBgPosition(index)},center`,backgroundRepeat:"no-repeat,no-repeat",backgroundBlendMode:"multiply" as const};
-};
+const avatarStyle=(index:number)=>({backgroundImage:"url('/avatar-sheet.webp')",backgroundSize:"700% 300%",backgroundPosition:avatarBgPosition(index),backgroundRepeat:"no-repeat"});
 const quiz = [{q:"Which data structure follows the FIFO principle?",a:["Stack","Queue","Tree","Graph"],correct:1,why:"A queue is First In, First Out: the first item added is the first item removed."},{q:"What does HTML stand for?",a:["HyperText Markup Language","High Transfer Machine Language","Hyperlink Text Management Logic","Home Tool Markup Language"],correct:0,why:"HTML is the standard markup language used to structure web pages."},{q:"Which SQL command retrieves records?",a:["PUSH","UPDATE","SELECT","ALTER"],correct:2,why:"SELECT reads data from one or more database tables."}];
 export default function Home(){
  const [tab,setTab]=useState<Tab>("Overview"),[user,setUser]=useState<any>(null),[authMode,setAuthMode]=useState<"login"|"signup">("login"),[email,setEmail]=useState(""),[password,setPassword]=useState(""),[display,setDisplay]=useState(""),[authError,setAuthError]=useState(""),[loading,setLoading]=useState(true);
- const [profile,setProfile]=useState<any>(null),[subjects,setSubjects]=useState<any[]>([]),[cards,setCards]=useState<any[]>([]),[notes,setNotes]=useState<any[]>([]),[tasks,setTasks]=useState<any[]>([]),[leaders,setLeaders]=useState<any[]>([]); const [courseCatalog,setCourseCatalog]=useState<any[]>([]),[subjectCatalog,setSubjectCatalog]=useState<any[]>([]),[selectedCourse,setSelectedCourse]=useState(""),[educationLevel,setEducationLevel]=useState("College"),[selectedInterests,setSelectedInterests]=useState<string[]>([]),[learningGoals,setLearningGoals]=useState("Understand my subjects and prepare for assessments."),[savingProfile,setSavingProfile]=useState(false),[onboardingStep,setOnboardingStep]=useState(1),[selectedAvatar,setSelectedAvatar]=useState("cat"),[avatarChoices,setAvatarChoices]=useState(animalAvatars.slice(0,9));
+ const [profile,setProfile]=useState<any>(null),[subjects,setSubjects]=useState<any[]>([]),[cards,setCards]=useState<any[]>([]),[notes,setNotes]=useState<any[]>([]),[tasks,setTasks]=useState<any[]>([]),[leaders,setLeaders]=useState<any[]>([]); const [courseCatalog,setCourseCatalog]=useState<any[]>([]),[subjectCatalog,setSubjectCatalog]=useState<any[]>([]),[selectedCourse,setSelectedCourse]=useState(""),[educationLevel,setEducationLevel]=useState("College"),[selectedInterests,setSelectedInterests]=useState<string[]>([]),[learningGoals,setLearningGoals]=useState("Understand my subjects and prepare for assessments."),[savingProfile,setSavingProfile]=useState(false),[onboardingStep,setOnboardingStep]=useState(1),[selectedAvatar,setSelectedAvatar]=useState("crystal-witch"),[avatarChoices,setAvatarChoices]=useState(animalAvatars.slice(0,9));
  const [newSubject,setNewSubject]=useState(""),[front,setFront]=useState(""),[back,setBack]=useState(""),[noteTitle,setNoteTitle]=useState(""),[noteContent,setNoteContent]=useState(""),[taskTitle,setTaskTitle]=useState("");
  const [chat,setChat]=useState<Msg[]>([{role:"assistant",content:"Hi! I'm Nova, your StudySpace teacher. What are you learning today? I can explain concepts, make practice questions, or help you plan a study session."}]),[question,setQuestion]=useState(""),[chatBusy,setChatBusy]=useState(false),[mode,setMode]=useState("teach");
  const [quizIndex,setQuizIndex]=useState(0),[quizChoice,setQuizChoice]=useState<number|null>(null),[quizScore,setQuizScore]=useState(0),[quizDone,setQuizDone]=useState(false);
