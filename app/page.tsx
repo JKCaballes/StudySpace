@@ -183,7 +183,7 @@ export default function Home(){
  async function openDirectMessage(target:any){
   if(!supabase||!user||!target?.id)return;
   setSocialNotice("");
-  const {data:myMemberships,error:membershipError}=await supabase.from("conversation_members").select("conversation_id,conversations(id,title,is_group,created_at)").eq("user_id",user.id);
+  const {data:myMemberships,error:membershipError}=await supabase.from("conversation_members").select("conversation_id,conversations(id,title,is_group,created_at)").eq("user_id",user.id).is("deleted_at",null);
   if(membershipError){setSocialNotice(membershipError.message);return;}
   const candidates=(myMemberships||[]).map((row:any)=>row.conversations).filter((conv:any)=>conv&&!conv.is_group).sort((a:any,b:any)=>(b.created_at||"").localeCompare(a.created_at||""));
   let existing:any=null;
