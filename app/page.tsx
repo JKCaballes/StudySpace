@@ -25,7 +25,7 @@ export default function Home(){
    supabase.from("flashcards").select("*").eq("user_id",u.id).order("created_at"),
    supabase.from("notes").select("*").eq("user_id",u.id).order("updated_at",{ascending:false}),
    supabase.from("study_tasks").select("*").eq("user_id",u.id).order("created_at",{ascending:false}),
-   supabase.from("weekly_scores").select("user_id,points,profiles(display_name)").eq("week_start",weekStart).order("points",{ascending:false}).limit(10)
+   supabase.from("weekly_scores").select("user_id,points,profiles!weekly_scores_profile_fkey(display_name)").eq("week_start",weekStart).order("points",{ascending:false}).limit(10)
   ]);
   if(p.data)setProfile(p.data);if(s.data)setSubjects(s.data);if(c.data)setCards(c.data);if(n.data)setNotes(n.data);if(t.data)setTasks(t.data);if(w.data)setLeaders(w.data);
  }
