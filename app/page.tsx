@@ -17,7 +17,8 @@ export default function Home(){
  const demo = !supabase;
  const initials = (profile?.display_name||user?.email?.split("@")[0]||"S").slice(0,1).toUpperCase();
  const weekStart = useMemo(()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toISOString().slice(0,10)},[]);
- async function loadData(u:any){\n  const [courseResult,subjectResult]=await Promise.all([supabase!.from("course_catalog").select("*").order("field_group").order("name"),supabase!.from("subject_catalog").select("*").order("name")]);if(courseResult.data)setCourseCatalog(courseResult.data);if(subjectResult.data)setSubjectCatalog(subjectResult.data);
+ async function loadData(u:any){
+  const [courseResult,subjectResult]=await Promise.all([supabase!.from("course_catalog").select("*").order("field_group").order("name"),supabase!.from("subject_catalog").select("*").order("name")]);if(courseResult.data)setCourseCatalog(courseResult.data);if(subjectResult.data)setSubjectCatalog(subjectResult.data);
   if(!supabase||!u)return;
   const [p,s,c,n,t,w]=await Promise.all([
    supabase.from("profiles").select("*").eq("id",u.id).maybeSingle(),
