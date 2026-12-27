@@ -75,3 +75,7 @@
 .ss-avatar-tile{width:100%;font:inherit;color:#5c347e;cursor:pointer;text-align:center;appearance:none}
 .ss-avatar-tile:focus-visible{outline:3px solid #b98be8;outline-offset:3px}
 .ss-avatar-tile:active{transform:scale(.985)}
+
+/* Native button reset so every study buddy can be selected with mouse, touch, or keyboard. */
+.ss-avatar-tile{font-family:inherit;line-height:normal;}
+.ss-avatar-tile:focus-visible{outline:3px solid #b98be8;outline-offset:3px;}
