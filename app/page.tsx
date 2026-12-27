@@ -7,15 +7,15 @@ type Msg = {role:"user"|"assistant";content:string};
 const nav: {name:Tab;icon:string}[] = [{name:"Overview",icon:"⌂"},{name:"My Subjects",icon:"▤"},{name:"Flashcards",icon:"▣"},{name:"Quizzes",icon:"✳"},{name:"My Notes",icon:"▧"},{name:"Study Planner",icon:"▦"},{name:"Leaderboard",icon:"♜"},{name:"AI Teacher",icon:"✧"}];
 const sampleSubjects = [{name:"Mathematics",color:"violet",tag:"MATH"},{name:"Computer Science",color:"blue",tag:"CS"},{name:"English",color:"pink",tag:"ENG"}];
 const animalAvatars=[
- {key:"straw-hat-pup",name:"Straw-Hat Pup",image:"/avatars/animal-atlas.webp",col:0,row:0},
- {key:"pirate-cat",name:"Pirate Cat",image:"/avatars/animal-atlas.webp",col:1,row:0},
- {key:"ninja-fox",name:"Ninja Fox",image:"/avatars/animal-atlas.webp",col:2,row:0},
- {key:"star-bunny",name:"Star Bunny",image:"/avatars/animal-atlas.webp",col:0,row:1},
- {key:"red-panda-scholar",name:"Red Panda Scholar",image:"/avatars/animal-atlas.webp",col:1,row:1},
- {key:"sky-corgi",name:"Sky Corgi",image:"/avatars/animal-atlas.webp",col:2,row:1},
- {key:"forest-bear",name:"Forest Bear",image:"/avatars/animal-atlas.webp",col:0,row:2},
- {key:"owl-scholar",name:"Owl Scholar",image:"/avatars/animal-atlas.webp",col:1,row:2},
- {key:"captain-penguin",name:"Captain Penguin",image:"/avatars/animal-atlas.webp",col:2,row:2}
+ {key:"straw-hat-pup",name:"Straw-Hat Pup",image:"/avatars/animal-atlas.svg",col:0,row:0},
+ {key:"pirate-cat",name:"Pirate Cat",image:"/avatars/animal-atlas.svg",col:1,row:0},
+ {key:"ninja-fox",name:"Ninja Fox",image:"/avatars/animal-atlas.svg",col:2,row:0},
+ {key:"star-bunny",name:"Star Bunny",image:"/avatars/animal-atlas.svg",col:0,row:1},
+ {key:"red-panda-scholar",name:"Red Panda Scholar",image:"/avatars/animal-atlas.svg",col:1,row:1},
+ {key:"sky-corgi",name:"Sky Corgi",image:"/avatars/animal-atlas.svg",col:2,row:1},
+ {key:"forest-bear",name:"Forest Bear",image:"/avatars/animal-atlas.svg",col:0,row:2},
+ {key:"owl-scholar",name:"Owl Scholar",image:"/avatars/animal-atlas.svg",col:1,row:2},
+ {key:"captain-penguin",name:"Captain Penguin",image:"/avatars/animal-atlas.svg",col:2,row:2}
 ];
 const avatarStyle=(avatar:any)=>({backgroundImage:`url("${avatar.image}")`,backgroundSize:"300% 300%",backgroundPosition:`${avatar.col*50}% ${avatar.row*50}%`,backgroundRepeat:"no-repeat"});
 const quiz = [{q:"Which data structure follows the FIFO principle?",a:["Stack","Queue","Tree","Graph"],correct:1,why:"A queue is First In, First Out: the first item added is the first item removed."},{q:"What does HTML stand for?",a:["HyperText Markup Language","High Transfer Machine Language","Hyperlink Text Management Logic","Home Tool Markup Language"],correct:0,why:"HTML is the standard markup language used to structure web pages."},{q:"Which SQL command retrieves records?",a:["PUSH","UPDATE","SELECT","ALTER"],correct:2,why:"SELECT reads data from one or more database tables."}];
