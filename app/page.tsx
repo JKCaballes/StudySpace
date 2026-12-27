@@ -181,13 +181,27 @@ export default function Home(){
   if(count!==null)setFollowerCount(count);
  }
  async function openDirectMessage(target:any){
-  if(!supabase||!user)return;
+  if(!supabase||!user||!target?.id)return;
   setSocialNotice("");
-  const {data:conv,error}=await supabase.from("conversations").insert({created_by:user.id,is_group:false,title:target.display_name||"Direct message"}).select().single();
-  if(error||!conv){setSocialNotice(error?.message||"Couldn't create conversation.");return;}
-  const {error:memberError}=await supabase.from("conversation_members").insert([{conversation_id:conv.id,user_id:user.id},{conversation_id:conv.id,user_id:target.id}]);
-  if(memberError){setSocialNotice(memberError.message);return;}
-  await loadSocial();await openConversation(conv);
+  const {data:myMemberships,error:membershipError}=await supabase.from("conversation_members").select("conversation_id,conversations(id,title,is_group,created_at)").eq("user_id",user.id);
+  if(membershipError){setSocialNotice(membershipError.message);return;}
+  const candidates=(myMemberships||[]).map((row:any)=>row.conversations).filter((conv:any)=>conv&&!conv.is_group).sort((a:any,b:any)=>(b.created_at||"").localeCompare(a.created_at||""));
+  let existing:any=null;
+  for(const candidate of candidates){
+   const {data:members}=await supabase.from("conversation_members").select("user_id").eq("conversation_id",candidate.id);
+   const ids=(members||[]).map((member:any)=>member.user_id);
+   if(ids.length===2&&ids.includes(user.id)&&ids.includes(target.id)){existing=candidate;break;}
+  }
+  if(existing){
+   await openConversation(existing);
+  }else{
+   const {data:conv,error}=await supabase.from("conversations").insert({created_by:user.id,is_group:false,title:target.display_name||"Direct message"}).select().single();
+   if(error||!conv){setSocialNotice(error?.message||"Couldn't create conversation.");return;}
+   const {error:memberError}=await supabase.from("conversation_members").insert([{conversation_id:conv.id,user_id:user.id},{conversation_id:conv.id,user_id:target.id}]);
+   if(memberError){setSocialNotice(memberError.message);return;}
+   await openConversation(conv);
+  }
+  await loadSocial();
   setTab("Messages");
  }
  async function createGroup(){
