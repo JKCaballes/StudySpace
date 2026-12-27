@@ -214,9 +214,9 @@ export default function Home(){
  }
  async function loadConversationMessages(conversationId:string){
   if(!supabase)return;
-  const {data,error}=await supabase.from("messages").select("id,conversation_id,sender_id,content,created_at,edited_at,message_attachments(*),message_reactions(*)").eq("conversation_id",conversationId).order("created_at");
+  const client=supabase;if(!client)return;const {data,error}=await client.from("messages").select("id,conversation_id,sender_id,content,created_at,edited_at,message_attachments(*),message_reactions(*)").eq("conversation_id",conversationId).order("created_at");
   if(error){setSocialNotice(error.message);return;}
-  const enriched=await Promise.all((data||[]).map(async(m:any)=>({...m,message_attachments:await Promise.all((m.message_attachments||[]).map(async(a:any)=>{const {data:signed}=await supabase.storage.from("message-files").createSignedUrl(a.storage_path,3600);return {...a,url:signed?.signedUrl||null}}))})));
+  const enriched=await Promise.all((data||[]).map(async(m:any)=>({...m,message_attachments:await Promise.all((m.message_attachments||[]).map(async(a:any)=>{const {data:signed}=await client.storage.from("message-files").createSignedUrl(a.storage_path,3600);return {...a,url:signed?.signedUrl||null}}))})));
   setConversationMessages(enriched);
  }
  async function openConversation(conv:any){
