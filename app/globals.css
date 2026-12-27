@@ -262,3 +262,13 @@
 .selected-message-file button{border:0;background:none;color:#7659c8;cursor:pointer}
 .social-message small{display:block}
 @media(max-width:620px){.message-head-actions{gap:5px}.message-head-actions .soft-button{padding:7px 9px;font-size:11px}.social-message-compose{gap:6px}.message-actions button{font-size:10px;padding:5px 7px}}
+
+.forward-message-modal{max-width:480px;width:min(480px,calc(100vw - 32px))}
+.forward-message-preview{padding:12px 14px;margin:12px 0;border:1px solid #e9e3f3;background:#faf8ff;border-radius:12px;color:#655b76;font-size:13px;overflow-wrap:anywhere;max-height:100px;overflow:auto}
+.forward-conversation-list{display:flex;flex-direction:column;gap:7px;max-height:300px;overflow:auto}
+.forward-conversation-option{display:flex;align-items:center;gap:11px;width:100%;padding:11px 12px;text-align:left;border:1px solid #eee9f5;background:#fff;border-radius:12px;color:inherit;cursor:pointer}
+.forward-conversation-option:hover{background:#f8f5ff;border-color:#cfc1ef}
+.forward-conversation-option>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:3px;min-width:0}
+.forward-conversation-option b{font-size:13px}
+.forward-conversation-option small{font-size:11px;color:#91899e}
+.forward-arrow{font-size:18px;color:#8168c8}
