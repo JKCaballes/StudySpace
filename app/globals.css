@@ -149,3 +149,34 @@
 .empty-state{margin:auto;text-align:center;padding:40px 12px}
 @media(max-width:900px){.social-profile-grid,.messages-layout{grid-template-columns:1fr}.social-profile-grid{gap:12px}.contribution-grid{gap:3px}.messages-layout{min-height:unset}.conversation-list{max-height:none}}
 @media(max-width:560px){.social-user-row{flex-wrap:wrap}.social-user-info{min-width:120px}.social-user-row button{flex:1}.social-counts b{font-size:18px}.streak-summary{grid-template-columns:1fr}.panel-heading{align-items:flex-start;flex-direction:column}.social-search{max-width:none}.social-footer-actions{flex-wrap:wrap}}
+
+/* Course library and admin monitoring */
+.learning-pack-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.learning-pack-card h3{margin:9px 0}
+.learning-pack-card>p{line-height:1.65;color:#625a70;white-space:pre-wrap}
+.learning-pack-meta{display:flex;gap:14px;color:#7252b7;font-size:11px;margin:14px 0}
+.source-note{font-size:10px;color:#93899e;border-top:1px solid #eee8f4;padding-top:10px;margin-top:10px}
+.admin-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.admin-summary-grid h2{font-size:30px;margin:6px 0;color:#6743aa}
+.admin-course-list,.admin-learners{margin:16px 0}
+.admin-course-row{display:flex;align-items:center;gap:18px;padding:13px 2px;border-top:1px solid #f0edf4}
+.admin-course-info{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.admin-course-info small,.admin-course-stat small{font-size:11px;color:#8b8297}
+.admin-course-stat{display:flex;flex-direction:column;align-items:flex-end;min-width:65px}
+.admin-course-stat b{font-size:17px;color:#6847a7}
+.generated-material-panel{margin-bottom:18px}
+.generated-deck{padding:12px 0;border-top:1px solid #eee8f4}
+.generated-deck h4{margin:0 0 10px}
+.generated-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.generated-flashcard{background:#faf8ff;border:1px solid #eee7fa;border-radius:12px;padding:12px}
+.generated-flashcard summary{cursor:pointer;font-weight:600;color:#493765}
+.generated-flashcard p{color:#695d7c;margin:10px 0 0;line-height:1.5}
+.generated-quiz-list{display:grid;gap:14px}
+.generated-quiz-pack h3{margin:6px 0 14px}
+.generated-question{padding:14px 0;border-top:1px solid #f0edf4}
+.generated-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.generated-choices button{border:1px solid #e9e2f1;border-radius:10px;background:#fff;padding:11px;text-align:left;color:#514365;cursor:pointer}
+.generated-choices button.chosen,.generated-choices button.correct{border-color:#9b7ad2;background:#f3edff}
+.generated-explanation{font-size:12px;color:#6e5b87;margin:10px 0 0}
+@media(max-width:850px){.learning-pack-grid{grid-template-columns:1fr}.admin-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.generated-card-grid,.generated-choices{grid-template-columns:1fr}.admin-course-row{gap:8px}.admin-course-stat{min-width:48px}}
