@@ -41,7 +41,7 @@ const animalAvatars=[
  {key:"lion",name:"Lion",image:"/avatars/row-05.webp",col:3},
  {key:"dragon",name:"Dragon",image:"/avatars/row-05.webp",col:4}
 ];
-const avatarStyle=(index:number)=>({backgroundImage:`url('/avatar-sheets/avatar-row-${Math.floor(index/7)}.webp')`,backgroundSize:"700% 100%",backgroundPosition:`${(index%7)/6*100}% 50%`,backgroundRepeat:"no-repeat"});
+const avatarStyle=(avatar:any)=>({backgroundImage:`url("${avatar.image}")`,backgroundSize:"700% 100%",backgroundPosition:`${(avatar.col/6)*100}% 50%`,backgroundRepeat:"no-repeat"});
 const quiz = [{q:"Which data structure follows the FIFO principle?",a:["Stack","Queue","Tree","Graph"],correct:1,why:"A queue is First In, First Out: the first item added is the first item removed."},{q:"What does HTML stand for?",a:["HyperText Markup Language","High Transfer Machine Language","Hyperlink Text Management Logic","Home Tool Markup Language"],correct:0,why:"HTML is the standard markup language used to structure web pages."},{q:"Which SQL command retrieves records?",a:["PUSH","UPDATE","SELECT","ALTER"],correct:2,why:"SELECT reads data from one or more database tables."}];
 export default function Home(){
  const [tab,setTab]=useState<Tab>("Overview"),[user,setUser]=useState<any>(null),[authMode,setAuthMode]=useState<"login"|"signup">("login"),[email,setEmail]=useState(""),[password,setPassword]=useState(""),[display,setDisplay]=useState(""),[authError,setAuthError]=useState(""),[loading,setLoading]=useState(true);
