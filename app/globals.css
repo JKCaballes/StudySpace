@@ -70,3 +70,8 @@
 .ss-single-panel.avatar-panel .ss-intro{margin-bottom:8px}
 .ss-single-panel.avatar-panel .onboarding-actions{margin-top:auto}
 @media(max-width:650px){.ss-avatar-grid{gap:7px}.ss-avatar-tile{min-height:92px;padding:5px 2px}.ss-avatar-tile .generated-avatar{width:58px;height:58px}.ss-avatar-tile small{font-size:9px}}
+
+/* Clickable 3×3 study-buddy tiles */
+.ss-avatar-tile{width:100%;font:inherit;color:#5c347e;cursor:pointer;text-align:center;appearance:none}
+.ss-avatar-tile:focus-visible{outline:3px solid #b98be8;outline-offset:3px}
+.ss-avatar-tile:active{transform:scale(.985)}
