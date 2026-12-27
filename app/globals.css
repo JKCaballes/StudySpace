@@ -237,3 +237,10 @@
 .learner-profile-bio{background:#faf9fd;border:1px solid #eeeaf5;border-radius:12px;padding:15px}
 .learner-profile-bio p{margin:8px 0 0;color:#615b6c;font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
 .learner-profile-modal .study-group-actions{justify-content:flex-end}
+
+/* Public learner study statistics */
+.public-streak-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:2px 0 4px}
+.public-streak-stats>div{display:flex;flex-direction:column;gap:5px;padding:13px 12px;border:1px solid #eeeaf5;border-radius:12px;background:#faf9fd;min-width:0}
+.public-streak-stats b{font-size:17px;color:#302b3b}
+.public-streak-stats small{font-size:11px;color:#8b8497}
+@media(max-width:520px){.public-streak-stats{gap:6px}.public-streak-stats>div{padding:10px 7px}.public-streak-stats b{font-size:15px}.public-streak-stats small{font-size:10px}}
