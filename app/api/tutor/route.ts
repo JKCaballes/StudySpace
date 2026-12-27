@@ -1,14 +1,52 @@
 import { NextRequest, NextResponse } from "next/server";
+import { createClient } from "@supabase/supabase-js";
+
 export async function POST(req: NextRequest) {
-  const key = process.env.AI_GATEWAY_API_KEY;
-  if (!key) return NextResponse.json({ error: "AI tutor is not connected yet. Add AI_GATEWAY_API_KEY in Vercel project environment variables." }, { status: 503 });
+  const apiKey = process.env.GEMINI_API_KEY;
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  if (!apiKey) return NextResponse.json({ error: "Nova is not connected yet. Add GEMINI_API_KEY to Vercel Environment Variables." }, { status: 503 });
+  if (!supabaseUrl || !supabaseKey) return NextResponse.json({ error: "StudySpace authentication is not configured." }, { status: 503 });
+
+  const token = req.headers.get("authorization")?.replace(/^Bearer\\s+/i, "");
+  if (!token) return NextResponse.json({ error: "Please sign in to use Nova." }, { status: 401 });
+
   try {
-    const { messages, mode = "teach" } = await req.json();
-    const safeMessages = Array.isArray(messages) ? messages.slice(-12).map((m: {role:string;content:string}) => ({ role: m.role === "assistant" ? "assistant" : "user", content: String(m.content).slice(0, 5000) })) : [];
-    const system = "You are Nova, the kind and clear AI teacher inside StudySpace, a learning platform for senior high school and college students. Teach step by step, use simple examples, ask guiding questions when useful, and never shame learners. Help students understand rather than simply copy answers. For quiz mode, ask one question at a time and wait for the learner's answer. Keep responses organized and concise. Do not claim to be a human teacher.";
-    const response = await fetch("https://ai-gateway.vercel.sh/v1/chat/completions", { method: "POST", headers: { "Authorization": `Bearer ${key}`, "Content-Type": "application/json" }, body: JSON.stringify({ model: "openai/gpt-4.1-mini", messages: [{ role: "system", content: system + " Current mode: " + mode }, ...safeMessages], temperature: 0.5 }) });
-    if (!response.ok) return NextResponse.json({ error: "The AI service could not respond. Please try again shortly." }, { status: 502 });
+    const authClient = createClient(supabaseUrl, supabaseKey, { global: { headers: { Authorization: `Bearer ${token}` } }, auth: { persistSession: false, autoRefreshToken: false } });
+    const { data: authData, error: authError } = await authClient.auth.getUser(token);
+    if (authError || !authData.user) return NextResponse.json({ error: "Your session expired. Please sign in again." }, { status: 401 });
+
+    const { data: allowed, error: limitError } = await authClient.rpc("consume_ai_request");
+    if (limitError) return NextResponse.json({ error: "Could not check your AI usage. Please try again later." }, { status: 503 });
+    if (!allowed) return NextResponse.json({ error: "You've reached the daily free study-helper limit (20 messages). Come back tomorrow to continue." }, { status: 429 });
+
+    const body = await req.json();
+    const mode = ["teach", "practice", "plan"].includes(body.mode) ? body.mode : "teach";
+    const safeMessages = Array.isArray(body.messages) ? body.messages.slice(-10).map((m: { role: string; content: string }) => ({
+      role: m.role === "assistant" ? "model" : "user",
+      parts: [{ text: String(m.content ?? "").slice(0, 3500) }]
+    })) : [];
+    if (!safeMessages.length || safeMessages[safeMessages.length - 1].role !== "user") return NextResponse.json({ error: "Please enter a question for Nova." }, { status: 400 });
+
+    const system = "You are Nova, the kind, patient AI teacher inside StudySpace for senior high school and college learners. Teach clearly with simple examples and step-by-step explanations. Help students understand instead of merely copying answers. Be encouraging and never shame learners. In practice mode, ask one question at a time and wait for the learner's response. In planning mode, suggest realistic and balanced study plans with breaks. Keep answers concise, organized, and age-appropriate. Do not claim to be human. Mode: " + mode;
+    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent", {
+      method: "POST",
+      headers: { "x-goog-api-key": apiKey, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: system }] },
+        contents: safeMessages,
+        generationConfig: { temperature: 0.5, maxOutputTokens: 1200 }
+      }),
+      signal: AbortSignal.timeout(45000)
+    });
+    if (!response.ok) {
+      if (response.status === 429) return NextResponse.json({ error: "Nova is at the free service limit right now. Please try again later." }, { status: 429 });
+      return NextResponse.json({ error: "Gemini could not respond right now. Please try again shortly." }, { status: 502 });
+    }
     const data = await response.json();
-    return NextResponse.json({ reply: data.choices?.[0]?.message?.content ?? "I couldn't form an answer. Try asking another way." });
-  } catch { return NextResponse.json({ error: "Something went wrong while contacting your AI teacher." }, { status: 500 }); }
+    const reply = data.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? "").join("") ?? "I couldn't form an answer. Try asking another way.";
+    return NextResponse.json({ reply });
+  } catch {
+    return NextResponse.json({ error: "Something went wrong while contacting Nova. Please try again." }, { status: 500 });
+  }
 }
