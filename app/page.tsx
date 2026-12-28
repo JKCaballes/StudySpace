@@ -72,9 +72,11 @@ export default function Home(){
     supabase.from("subject_catalog").select("*").order("name"),
     supabase.from("course_subject_map").select("*")
    ]);
-   const subjectById=new Map((allSubjects||[]).map((x:any)=>[x.id,x]));
-   const mapped=(allMappings||[]).map((m:any)=>({...subjectById.get(m.subject_id),...m})).filter((x:any)=>x.id);
-   if(allContent)setLearningPacks(allContent);if(mapped.length)setCourseSubjectOptions(mapped);else if(allSubjects)setCourseSubjectOptions(allSubjects);
+   const mappingBySubject=new Map((allMappings||[]).map((m:any)=>[m.subject_id,m]));
+   // Preserve the catalog subject UUID as "id". The mapping table has its own
+   // UUID primary key; spreading it last made subject selection use the wrong ID.
+   const mapped=(allSubjects||[]).map((s:any)=>({...((mappingBySubject.get(s.id)||{}) as any),...s,id:s.id,subject_id:s.id}));
+   if(allContent)setLearningPacks(allContent);setCourseSubjectOptions(mapped);
   }else if(activeProfile?.course_id){
    // Use the subject catalog as the source of truth. A missing course_subject_map
    // row must never hide a subject's learning pack from the learner.
@@ -84,7 +86,8 @@ export default function Home(){
    const {data:courseContent}=ids.length?await supabase.from("course_content").select("*").in("subject_id",ids).eq("content_type","lesson").order("title"):{data:[]};
    const {data:mapping}=await supabase.from("course_subject_map").select("*").eq("course_id",activeProfile.course_id);
    const mapById=new Map((mapping||[]).map((x:any)=>[x.subject_id,x]));
-   const enriched=subjectRows.map((s:any)=>({...s,...(mapById.get(s.id)||{}),course_id:activeProfile.course_id}));
+   // Keep subject_catalog.id as the stable subject ID used by course_content.
+   const enriched=subjectRows.map((s:any)=>({...((mapById.get(s.id)||{}) as any),...s,id:s.id,subject_id:s.id,course_id:activeProfile.course_id}));
    setCourseSubjectOptions(enriched);setLearningPacks(courseContent||[]);
   }else{setLearningPacks([]);setCourseSubjectOptions([]);}
 
