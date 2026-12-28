@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
         for (const file of m.attachments.slice(0, 4)) {
           const mimeType = String(file?.mimeType || "");
           const dataUrl = String(file?.dataUrl || "");
-          const match = dataUrl.match(/^data:(image\\/(?:png|jpeg|webp|gif)|application\\/pdf);base64,([A-Za-z0-9+/=]+)$/);
+          const match = dataUrl.match(/^data:(image\/(?:png|jpeg|webp|gif)|application\/pdf);base64,([A-Za-z0-9+/=]+)$/);
           if (!match || match[1] !== mimeType) continue;
           const encoded = match[2];
           attachmentBytes += encoded.length;
