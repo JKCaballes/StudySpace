@@ -288,10 +288,10 @@
 .nova-chat-shell{position:relative;overflow:hidden;transition:border-color .2s,box-shadow .2s}
 .nova-chat-shell.is-drag-over{border:2px dashed #9874e8;box-shadow:0 0 0 5px rgba(151,116,232,.12)}
 .nova-chat-shell .chat-header .nova-avatar{width:48px;height:48px;border-radius:15px;overflow:hidden;background:linear-gradient(145deg,#8f6ce8,#c5a9ff);display:grid;place-items:center;box-shadow:0 5px 15px rgba(111,78,180,.2)}
-.nova-chat-shell .nova-avatar img{width:100%;height:100%;object-fit:cover}
+.nova-chat-shell .nova-avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%;border-radius:inherit;transform:scale(1.18)}
 .nova-chat-shell .chat-messages{position:relative;min-height:390px;padding-bottom:150px}
 .nova-chat-shell .chat-message{position:relative;z-index:1}
-.nova-chat-shell .chat-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.nova-chat-shell .chat-avatar{overflow:hidden;background:#eee8ff}.nova-chat-shell .chat-avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:inherit;transform:scale(1.25)}
 .nova-mascot-stage{position:absolute;right:18px;bottom:10px;width:170px;display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:0}
 .nova-mascot{width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 10px 13px rgba(93,61,140,.15));animation:nova-float 4.2s ease-in-out infinite}
 .nova-mascot-caption{font-size:10px;color:#8e7bb2;background:rgba(249,246,255,.88);border:1px solid rgba(174,151,220,.2);border-radius:20px;padding:5px 9px;white-space:nowrap;margin-top:-4px}
