@@ -272,3 +272,6 @@
 .forward-conversation-option b{font-size:13px}
 .forward-conversation-option small{font-size:11px;color:#91899e}
 .forward-arrow{font-size:18px;color:#8168c8}
+
+
+.subject-search-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:18px 0 16px}.subject-search-box{display:flex;align-items:center;gap:10px;flex:1;max-width:560px;min-height:48px;padding:0 15px;border:1px solid #e7e3f2;border-radius:13px;background:#fff;color:#8177b5}.subject-search-box span{font-size:22px;line-height:1}.subject-search-box input{width:100%;border:0;outline:0;background:transparent;color:#29263a;font:inherit;font-size:14px}.subject-search-box:focus-within{border-color:#9381df;box-shadow:0 0 0 3px rgba(135,111,218,.12)}.subject-result-count{font-size:12px;color:#8b879b;white-space:nowrap}@media(max-width:600px){.subject-search-row{align-items:stretch;flex-direction:column}.subject-search-box{max-width:none}.subject-result-count{align-self:flex-end}}
