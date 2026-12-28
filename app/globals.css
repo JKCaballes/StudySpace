@@ -315,3 +315,15 @@
 .chat-drop-overlay div{display:flex;flex-direction:column;gap:7px}.chat-drop-overlay b{font-size:20px}.chat-drop-overlay small{font-size:12px}
 @media(max-width:700px){.nova-mascot-stage{right:4px;width:112px;opacity:.72}.nova-mascot{width:105px;height:105px}.nova-mascot-caption{font-size:8px}.nova-chat-shell .chat-messages{padding-bottom:115px}.nova-chat-compose{gap:6px;padding:9px}.chat-attach-button{width:38px;height:42px;flex-basis:38px}.chat-send-button{padding-inline:12px}}
 @media(prefers-reduced-motion:reduce){.nova-mascot,.nova-sparkle{animation:none}}
+
+/* Render uploaded learning materials directly inside the conversation */
+.chat-message-attachments{display:flex;flex-direction:column;gap:9px;margin-top:10px;max-width:100%}
+.chat-message-attachment{max-width:100%;min-width:0}
+.chat-message-attachment>a{display:block}
+.chat-message-attachment img{display:block;width:auto;max-width:min(100%,420px);max-height:340px;object-fit:contain;object-position:left center;border-radius:11px;border:1px solid rgba(129,105,177,.2);background:#fff;cursor:zoom-in}
+.chat-pdf-preview{width:min(100%,390px);display:flex;flex-direction:column;gap:7px}
+.chat-pdf-preview>span,.chat-file-label{font-size:11px;color:#74658f;font-weight:600;overflow-wrap:anywhere}
+.chat-pdf-preview iframe{width:100%;height:230px;border:1px solid #e5deef;border-radius:9px;background:white}
+.chat-pdf-preview>a{font-size:11px;color:#7658b7;text-decoration:none}
+.chat-message.user>div{min-width:0;max-width:100%;overflow:hidden}
+.chat-message.user .chat-message-attachments img{max-width:min(100%,420px)}

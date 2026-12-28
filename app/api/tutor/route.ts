@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
 
     const body = await req.json();
     const mode = ["teach", "practice", "plan"].includes(body.mode) ? body.mode : "teach";
-    const safeMessages: any[] = Array.isArray(body.messages) ? body.messages.slice(-10).map((m: { role: string; content: string }) => ({
+    const safeMessages = Array.isArray(body.messages) ? body.messages.slice(-10).map((m: { role: string; content: string }) => ({
       role: m.role === "assistant" ? "model" : "user",
       parts: [{ text: String(m.content ?? "").slice(0, 18000) }]
     })) : [];
@@ -33,9 +33,9 @@ export async function POST(req: NextRequest) {
       const mimeType = String(file?.mimeType || "");
       const encoded = String(file?.data || "");
       const allowed = mimeType === "application/pdf" || ["image/png", "image/jpeg", "image/webp", "image/gif"].includes(mimeType);
-      if (!allowed || !encoded || encoded.length > 4_200_000) return [];
+      if (!allowed || !encoded || encoded.length > 10_700_000) return [];
       attachmentBytes += encoded.length;
-      if (attachmentBytes > 4_200_000) return [];
+      if (attachmentBytes > 21_000_000) return [];
       return [{ inlineData: { mimeType, data: encoded } }];
     });
     if (fileParts.length) safeMessages[safeMessages.length - 1].parts.push(...fileParts);
