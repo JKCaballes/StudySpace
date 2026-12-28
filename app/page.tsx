@@ -70,13 +70,13 @@ export default function Home(){
    const [{data:allContent},{data:allSubjects},{data:allMappings}]=await Promise.all([
     supabase.from("course_content").select("*").order("title"),
     supabase.from("subject_catalog").select("*").order("name"),
-    supabase.from("course_subject_map").select("course_id,subject_id,is_core,year_level,semester,is_minor,placement_basis,subject_code,units,prerequisites,curriculum_term,subject_code,units,prerequisites,curriculum_term")
+    supabase.from("course_subject_map").select("*")
    ]);
    const subjectById=new Map((allSubjects||[]).map((x:any)=>[x.id,x]));
-   const mapped=(allMappings||[]).map((m:any)=>({...subjectById.get(m.subject_id),course_id:m.course_id,is_core:m.is_core,year_level:m.year_level,semester:m.semester,is_minor:m.is_minor,placement_basis:m.placement_basis})).filter((x:any)=>x.id);
+   const mapped=(allMappings||[]).map((m:any)=>({...subjectById.get(m.subject_id),...m})).filter((x:any)=>x.id);
    if(allContent)setLearningPacks(allContent);if(mapped.length)setCourseSubjectOptions(mapped);else if(allSubjects)setCourseSubjectOptions(allSubjects);
   }else if(activeProfile?.course_id){
-   const {data:mapping}=await supabase.from("course_subject_map").select("subject_id,is_core,year_level,semester,is_minor,placement_basis").eq("course_id",activeProfile.course_id);
+   const {data:mapping}=await supabase.from("course_subject_map").select("*").eq("course_id",activeProfile.course_id);
    const ids=(mapping||[]).map((x:any)=>x.subject_id);
    const {data:availableSubjects}=ids.length?await supabase.from("subject_catalog").select("*").in("id",ids).order("category").order("name"):{data:[]};
    const {data:courseContent}=ids.length?await supabase.from("course_content").select("*").in("subject_id",ids).order("title"):{data:[]};
