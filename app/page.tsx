@@ -129,7 +129,7 @@ export default function Home(){
    while(rounds<100){
     rounds++;
     setCurriculumBuildStatus("Generating subject lessons, quizzes and flashcards… "+totalBuilt+" completed");
-    const result=await callBuilder({action:"materials",force:true,skipSubjectIds:skipped});
+    const result=await callBuilder({action:"materials",force:false,skipSubjectIds:skipped});
     totalBuilt+=Number(result.processed||0);
     skipped.push(...(result.attemptedSubjectIds||[]));
     failures.push(...(result.errors||[]));
