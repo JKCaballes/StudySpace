@@ -98,7 +98,7 @@ export async function POST(req: NextRequest) {
     const { data: oldContent } = await db.from("course_content").select("subject_id,content_type").in("subject_id", ids);
     const have = new Set((oldContent || []).filter((x: any) => x.content_type === "lesson").map((x: any) => x.subject_id));
     const force = body.force === true;
-    const batch = Array.from(unique.values()).filter((s: any) => force || !have.has(s.id)).slice(0, 3);
+    const skipIds = new Set(Array.isArray(body.skipSubjectIds) ? body.skipSubjectIds.map(String) : []);\n    const batch = Array.from(unique.values()).filter((s: any) => !skipIds.has(s.id) && (force || !have.has(s.id))).slice(0, 2);
     if (!batch.length) return NextResponse.json({ ok: true, processed: 0, remaining: 0, message: "All mapped subjects already have learning packs." });
     let processed = 0;
     const errors: string[] = [];
@@ -125,7 +125,7 @@ export async function POST(req: NextRequest) {
       } catch (e: any) { errors.push(subject.name + ": " + (e?.message || "generation failed")); }
     }
     const completed = new Set([...have, ...batch.filter((s: any) => !errors.some((e) => e.startsWith(s.name + ":"))).map((s: any) => s.id)]);
-    return NextResponse.json({ ok: true, processed, remaining: Math.max(0, unique.size - completed.size), errors });
+    return NextResponse.json({ ok: true, processed, processedSubjectIds: batch.filter((s: any) => !errors.some((e) => e.startsWith(s.name + ":"))).map((s: any) => s.id), remaining: Math.max(0, unique.size - skipIds.size - processed), totalSubjects: unique.size, errors });
   } catch (e: any) {
     return NextResponse.json({ error: e?.message || "Curriculum builder failed. Please retry." }, { status: 500 });
   }
