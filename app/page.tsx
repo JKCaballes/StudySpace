@@ -126,7 +126,7 @@ export default function Home(){
     curriculumAdded+=Number(result.added||0);
    }
    const skipped:string[]=[];let totalBuilt=0;let rounds=0;let failures:string[]=[];
-   while(rounds<100){
+   while(rounds<1000){
     rounds++;
     setCurriculumBuildStatus("Generating subject lessons, quizzes and flashcards… "+totalBuilt+" completed");
     const result=await callBuilder({action:"materials",force:false,skipSubjectIds:skipped});
