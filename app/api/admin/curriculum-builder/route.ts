@@ -24,7 +24,7 @@ function curriculumPrompt(course: Row, existing: string[]) {
     ". Program description: " + (course.description || "Not supplied") + ". Field: " + (course.field_group || "Not supplied") +
     ". Existing subjects (do not duplicate): " + existing.join("; ") +
     ". Return JSON only: {\"subjects\":[{\"name\":\"...\",\"description\":\"one precise sentence\",\"year_level\":1,\"semester\":1,\"units\":3,\"prerequisites\":null}]}." +
-    " Provide 8 to 12 DISTINCT core/specialization subjects genuinely relevant to this program. Use a plausible progression from foundations to advanced application. College years 1-4; Senior High years 1-2. Semester 1 or 2 only. Exclude general education, NSTP, PE and generic subjects. Do not invent official course codes or imply official UM approval. These are StudySpace suggested placements; verify against the registrar prospectus.";
+    " Provide 8 to 12 DISTINCT core/specialization subjects genuinely relevant to this program. Use a plausible progression from foundations to advanced application. College years 1-4, except five-year Architecture programs which may use years 1-5; Senior High years 1-2. Semester 1 or 2 only. Exclude general education, NSTP, PE and generic subjects. Do not invent official course codes or imply official UM approval. These are StudySpace suggested placements; verify against the registrar prospectus.";
 }
 
 function contentPrompt(subject: Row, courseName: string) {
@@ -79,7 +79,7 @@ export async function POST(req: NextRequest) {
         }
         const { error: mapError } = await db.from("course_subject_map").upsert({
           course_id: courseId, subject_id: subjectId,
-          year_level: Math.max(1, Math.min(course.name.startsWith("Senior High School") ? 2 : 4, Number(item.year_level) || 1)),
+          year_level: Math.max(1, Math.min(course.name.startsWith("Senior High School") ? 2 : (/architecture/i.test(course.name) ? 5 : 4), Number(item.year_level) || 1)),
           semester: Number(item.semester) === 2 ? 2 : 1, is_minor: false, is_core: true,
           units: Number(item.units) || 3,
           placement_basis: "StudySpace AI-assisted suggested sequence; not an official UM prospectus",
