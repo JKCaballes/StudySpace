@@ -99,8 +99,21 @@ export async function POST(req: NextRequest) {
       if (subject?.id && !unique.has(row.subject_id)) unique.set(row.subject_id, { ...subject, course_id: row.course_id });
     }
     const ids = Array.from(unique.keys());
-    const { data: oldContent } = await db.from("course_content").select("subject_id,content_type").in("subject_id", ids);
-    const have = new Set((oldContent || []).filter((x: any) => x.content_type === "lesson").map((x: any) => x.subject_id));
+    const { data: oldContent } = await db.from("course_content").select("subject_id,content_type,content").in("subject_id", ids);
+    const have = new Set((oldContent || []).filter((x: any) => {
+      if (x.content_type !== "lesson") return false;
+      const pack = x.content || {};
+      const lessons = Array.isArray(pack.lessons) ? pack.lessons : [];
+      const quiz = Array.isArray(pack.quiz) ? pack.quiz : [];
+      const cards = Array.isArray(pack.cards) ? pack.cards : [];
+      if (lessons.length < 3 || quiz.length < 6 || cards.length < 8) return false;
+      const text = lessons.map((l: any) => String(l.title || "") + " " + String(l.body || l.content || "")).join(" ").toLowerCase();
+      const subjectId = x.subject_id;
+      const subject = unique.get(subjectId);
+      const isEducationSubject = ["assessment of learning", "curriculum development", "educational psychology"].includes(String(subject?.name || "").toLowerCase());
+      const generic = ["this idea is useful because", "check the context, assumptions", "learning objective", "formative assessment", "curriculum alignment"].some((phrase) => text.includes(phrase));
+      return !generic || isEducationSubject;
+    }).map((x: any) => x.subject_id));
     const force = body.force === true;
     const skipIds = new Set(Array.isArray(body.skipSubjectIds) ? body.skipSubjectIds.map(String) : []);
     const batch = Array.from(unique.values()).filter((s: any) => !skipIds.has(s.id) && (force || !have.has(s.id))).slice(0, 1);
