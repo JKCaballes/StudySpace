@@ -327,3 +327,18 @@
 .chat-pdf-preview>a{font-size:11px;color:#7658b7;text-decoration:none}
 .chat-message.user>div{min-width:0;max-width:100%;overflow:hidden}
 .chat-message.user .chat-message-attachments img{max-width:min(100%,420px)}
+
+/* Before-send previews for Nova attachments */
+.chat-attachment-list{display:flex;flex-wrap:wrap;gap:10px;padding:4px 2px 10px;max-height:230px;overflow:auto}
+.chat-attachment-preview{position:relative;display:flex;align-items:flex-start;gap:8px;padding:7px;background:#faf9ff;border:1px solid #e8e2f4;border-radius:12px;max-width:100%;min-width:0}
+.chat-attachment-thumb{display:block;width:116px;height:92px;border-radius:8px;overflow:hidden;background:#f0edf7}
+.chat-attachment-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.chat-attachment-pdf{width:min(230px,55vw);display:flex;flex-direction:column;gap:6px}
+.chat-attachment-filetitle{font-size:10px;font-weight:600;color:#625779;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:20px}
+.chat-attachment-pdf iframe{width:100%;height:135px;border:1px solid #e4deed;border-radius:7px;background:#fff}
+.chat-attachment-generic{display:flex;align-items:center;gap:9px;min-width:130px;max-width:220px;padding:12px 22px 12px 7px;font-size:20px;color:#7966a7}
+.chat-attachment-generic>span:last-child{font-size:11px;overflow-wrap:anywhere;color:#625779}
+.chat-attachment-generic small{display:block;color:#9b93aa;font-size:9px;margin-top:3px}
+.chat-attachment-remove{position:absolute;right:4px;top:4px;width:22px;height:22px;border:0;border-radius:50%;background:#eee9f7;color:#6e5c91;font-size:16px;line-height:1;cursor:pointer}
+.chat-compose-main{min-width:0;flex:1}
+.chat-compose-main textarea{width:100%;min-width:0}
