@@ -24,9 +24,21 @@ export async function POST(req: NextRequest) {
     const mode = ["teach", "practice", "plan"].includes(body.mode) ? body.mode : "teach";
     const safeMessages = Array.isArray(body.messages) ? body.messages.slice(-10).map((m: { role: string; content: string }) => ({
       role: m.role === "assistant" ? "model" : "user",
-      parts: [{ text: String(m.content ?? "").slice(0, 3500) }]
+      parts: [{ text: String(m.content ?? "").slice(0, 18000) }]
     })) : [];
     if (!safeMessages.length || safeMessages[safeMessages.length - 1].role !== "user") return NextResponse.json({ error: "Please enter a question for Nova." }, { status: 400 });
+    const attachments = Array.isArray(body.attachments) ? body.attachments.slice(0, 4) : [];
+    let attachmentBytes = 0;
+    const fileParts = attachments.flatMap((file: any) => {
+      const mimeType = String(file?.mimeType || "");
+      const encoded = String(file?.data || "");
+      const allowed = mimeType === "application/pdf" || ["image/png", "image/jpeg", "image/webp", "image/gif"].includes(mimeType);
+      if (!allowed || !encoded || encoded.length > 10_700_000) return [];
+      attachmentBytes += encoded.length;
+      if (attachmentBytes > 21_000_000) return [];
+      return [{ inlineData: { mimeType, data: encoded } }];
+    });
+    if (fileParts.length) safeMessages[safeMessages.length - 1].parts.push(...fileParts);
 
     const system = "You are Nova, the kind, patient AI teacher inside StudySpace for senior high school and college learners. Teach clearly with simple examples and step-by-step explanations. Help students understand instead of merely copying answers. Be encouraging and never shame learners. In practice mode, ask one question at a time and wait for the learner's response. In planning mode, suggest realistic and balanced study plans with breaks. Keep answers concise, organized, and age-appropriate. Do not claim to be human. Mode: " + mode;
     const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent", {
