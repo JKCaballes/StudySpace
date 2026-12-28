@@ -342,3 +342,28 @@
 .chat-attachment-remove{position:absolute;right:4px;top:4px;width:22px;height:22px;border:0;border-radius:50%;background:#eee9f7;color:#6e5c91;font-size:16px;line-height:1;cursor:pointer}
 .chat-compose-main{min-width:0;flex:1}
 .chat-compose-main textarea{width:100%;min-width:0}
+
+/* Nova rich response formatting */
+.chat-markdown{font-size:13px;line-height:1.75;color:#514c63;overflow-wrap:anywhere}
+.chat-markdown>*:first-child{margin-top:5px}
+.chat-markdown>*:last-child{margin-bottom:2px}
+.chat-markdown p{margin:9px 0;white-space:normal;font-size:13px;line-height:1.75}
+.chat-markdown h1,.chat-markdown h2,.chat-markdown h3,.chat-markdown h4{color:#302b40;line-height:1.35;margin:18px 0 8px;font-weight:750;white-space:normal}
+.chat-markdown h1{font-size:20px}.chat-markdown h2{font-size:17px}.chat-markdown h3{font-size:15px}.chat-markdown h4{font-size:13px}
+.chat-markdown ul,.chat-markdown ol{padding-left:24px;margin:8px 0 12px}
+.chat-markdown li{padding-left:3px;margin:4px 0;line-height:1.65}
+.chat-markdown strong{font-weight:750;color:#39334c}
+.chat-markdown blockquote{border-left:3px solid #b6a5ed;margin:12px 0;padding:7px 13px;background:#f4f1ff;border-radius:0 8px 8px 0}
+.chat-markdown hr{border:0;border-top:1px solid #e7e2f1;margin:16px 0}
+.chat-markdown pre{background:#272536;color:#f4f0ff;padding:13px 15px;border-radius:10px;overflow:auto;margin:10px 0;font-size:12px}
+.chat-markdown code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#efedf6;padding:2px 5px;border-radius:4px;font-size:.92em}
+.chat-markdown pre code{background:transparent;padding:0;color:inherit}
+.chat-markdown table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;margin:12px 0;font-size:12px}
+.chat-markdown th,.chat-markdown td{border:1px solid #e5e0ef;padding:7px 9px;text-align:left;white-space:normal}
+.chat-markdown th{background:#f2effb;color:#403858}
+.chat-markdown .katex-display{overflow-x:auto;overflow-y:hidden;padding:8px 2px;margin:12px 0}
+.chat-markdown .katex{font-size:1.05em}
+.chat-markdown a{color:#7963c8;text-decoration:underline}
+.chat-message>div{min-width:0}
+.chat-message .chat-markdown{max-width:100%}
+.chat-message .chat-markdown p{white-space:normal}
