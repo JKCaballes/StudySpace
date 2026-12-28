@@ -255,8 +255,9 @@ export default function Home(){
   if(error){setSocialNotice(error.message);return;}setEditingMessage(null);setEditDraft("");await loadConversationMessages(activeConversation.id);
  }
  async function deleteSocialMessage(m:any){
-  if(!supabase||m.sender_id!==user.id)return;
-  setConfirmDialog({title:"Delete message?",message:"This message will be deleted for everyone in this conversation. This action cannot be undone.",confirmLabel:"Delete message",danger:true,action:async()=>{const {error}=await supabase.from("messages").delete().eq("id",m.id);if(error){setSocialNotice(error.message);return;}await loadConversationMessages(activeConversation.id);}});
+  const client=supabase;if(!client||m.sender_id!==user.id)return;
+  const messageId=m.id;const conversationId=activeConversation.id;
+  setConfirmDialog({title:"Delete message?",message:"This message will be deleted for everyone in this conversation. This action cannot be undone.",confirmLabel:"Delete message",danger:true,action:async()=>{const {error}=await client.from("messages").delete().eq("id",messageId);if(error){setSocialNotice(error.message);return;}await loadConversationMessages(conversationId);}});
  }
  async function reactToMessage(m:any,emoji:string){
   if(!supabase||!user)return;
@@ -276,8 +277,9 @@ export default function Home(){
   setForwardMessage(null);setSocialNotice("Message forwarded successfully.");
  }
  async function deleteConversationForMe(){
-  if(!supabase||!user||!activeConversation)return;
-  setConfirmDialog({title:"Delete conversation?",message:"This removes the conversation from your inbox. Other participants will still be able to see their copy.",confirmLabel:"Delete conversation",danger:true,action:async()=>{const {error}=await supabase.from("conversation_members").update({deleted_at:new Date().toISOString()}).eq("conversation_id",activeConversation.id).eq("user_id",user.id);if(error){setSocialNotice(error.message);return;}setConversations(v=>v.filter((c:any)=>c.id!==activeConversation.id));setActiveConversation(null);setConversationMessages([]);setConversationPeople([]);}});
+  const client=supabase;if(!client||!user||!activeConversation)return;
+  const conversationId=activeConversation.id;const currentUserId=user.id;
+  setConfirmDialog({title:"Delete conversation?",message:"This removes the conversation from your inbox. Other participants will still be able to see their copy.",confirmLabel:"Delete conversation",danger:true,action:async()=>{const {error}=await client.from("conversation_members").update({deleted_at:new Date().toISOString()}).eq("conversation_id",conversationId).eq("user_id",currentUserId);if(error){setSocialNotice(error.message);return;}setConversations(v=>v.filter((x:any)=>x.id!==conversationId));setActiveConversation(null);setConversationMessages([]);setConversationPeople([]);}});
  }
  useEffect(()=>{if(user&&(tab==="Profile"||tab==="Messages"||tab==="Social"))loadSocial()},[tab,user?.id,profile?.course_id,profile?.education_level]);
  useEffect(()=>{const client=supabase;if(!activeConversation||!client)return;const id=setInterval(async()=>{if(user)await client.from("conversation_members").update({last_read_at:new Date().toISOString()}).eq("conversation_id",activeConversation.id).eq("user_id",user.id);await loadConversationMessages(activeConversation.id);const {data:members}=await client.from("conversation_members").select("user_id,last_read_at").eq("conversation_id",activeConversation.id);const read=(members||[]).filter((x:any)=>x.user_id!==user?.id).map((x:any)=>x.last_read_at).filter(Boolean).sort().at(-1)||null;setConversationReadAt(read)},4000);return()=>clearInterval(id)},[activeConversation?.id]);
