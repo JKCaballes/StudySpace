@@ -78,17 +78,25 @@ export default function Home(){
    const mapped=(allSubjects||[]).map((s:any)=>({...((mappingBySubject.get(s.id)||{}) as any),...s,id:s.id,subject_id:s.id}));
    if(allContent)setLearningPacks(allContent);setCourseSubjectOptions(mapped);
   }else if(activeProfile?.course_id){
-   // Use the subject catalog as the source of truth. A missing course_subject_map
-   // row must never hide a subject's learning pack from the learner.
-   const {data:availableSubjects}=await supabase.from("subject_catalog").select("*").eq("course_id",activeProfile.course_id).order("category").order("name");
-   const subjectRows=availableSubjects||[];
-   const ids=subjectRows.map((x:any)=>x.id);
-   const {data:courseContent}=ids.length?await supabase.from("course_content").select("*").in("subject_id",ids).eq("content_type","lesson").order("title"):{data:[]};
-   const {data:mapping}=await supabase.from("course_subject_map").select("*").eq("course_id",activeProfile.course_id);
-   const mapById=new Map((mapping||[]).map((x:any)=>[x.subject_id,x]));
-   // Keep subject_catalog.id as the stable subject ID used by course_content.
-   const enriched=subjectRows.map((s:any)=>({...((mapById.get(s.id)||{}) as any),...s,id:s.id,subject_id:s.id,course_id:activeProfile.course_id}));
-   setCourseSubjectOptions(enriched);setLearningPacks(courseContent||[]);
+   // The course-to-subject map is the authoritative association for every program.
+   // Reading subject_catalog.course_id alone omits shared GE/minor subjects and
+   // makes entire programs look like they have no learning materials.
+   const {data:mappingRows,error:mappingError}=await supabase
+    .from("course_subject_map")
+    .select("*,subject_catalog(*)")
+    .eq("course_id",activeProfile.course_id)
+    .order("year_level",{ascending:true})
+    .order("semester",{ascending:true});
+   if(mappingError)console.warn("Course subject map could not be loaded:",mappingError.message);
+   const enriched=(mappingRows||[])
+    .filter((m:any)=>m.subject_catalog)
+    .map((m:any)=>({...m.subject_catalog,...m,id:m.subject_id,subject_id:m.subject_id,course_id:activeProfile.course_id}));
+   const ids=[...new Set(enriched.map((x:any)=>x.subject_id))];
+   const {data:courseContent}=ids.length
+    ?await supabase.from("course_content").select("*").in("subject_id",ids).eq("content_type","lesson").order("title")
+    :{data:[]};
+   setCourseSubjectOptions(enriched);
+   setLearningPacks(courseContent||[]);
   }else{setLearningPacks([]);setCourseSubjectOptions([]);}
 
  }
