@@ -76,12 +76,15 @@ export default function Home(){
    const mapped=(allMappings||[]).map((m:any)=>({...subjectById.get(m.subject_id),...m})).filter((x:any)=>x.id);
    if(allContent)setLearningPacks(allContent);if(mapped.length)setCourseSubjectOptions(mapped);else if(allSubjects)setCourseSubjectOptions(allSubjects);
   }else if(activeProfile?.course_id){
+   // Use the subject catalog as the source of truth. A missing course_subject_map
+   // row must never hide a subject's learning pack from the learner.
+   const {data:availableSubjects}=await supabase.from("subject_catalog").select("*").eq("course_id",activeProfile.course_id).order("category").order("name");
+   const subjectRows=availableSubjects||[];
+   const ids=subjectRows.map((x:any)=>x.id);
+   const {data:courseContent}=ids.length?await supabase.from("course_content").select("*").in("subject_id",ids).eq("content_type","lesson").order("title"):{data:[]};
    const {data:mapping}=await supabase.from("course_subject_map").select("*").eq("course_id",activeProfile.course_id);
-   const ids=(mapping||[]).map((x:any)=>x.subject_id);
-   const {data:availableSubjects}=ids.length?await supabase.from("subject_catalog").select("*").in("id",ids).order("category").order("name"):{data:[]};
-   const {data:courseContent}=ids.length?await supabase.from("course_content").select("*").in("subject_id",ids).order("title"):{data:[]};
    const mapById=new Map((mapping||[]).map((x:any)=>[x.subject_id,x]));
-   const enriched=(availableSubjects||[]).map((s:any)=>({...s,...mapById.get(s.id),course_id:activeProfile.course_id}));
+   const enriched=subjectRows.map((s:any)=>({...s,...(mapById.get(s.id)||{}),course_id:activeProfile.course_id}));
    setCourseSubjectOptions(enriched);setLearningPacks(courseContent||[]);
   }else{setLearningPacks([]);setCourseSubjectOptions([]);}
 
