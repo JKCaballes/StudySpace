@@ -282,3 +282,36 @@
 .subject-card .eyebrow{line-height:1.6;white-space:normal}.subject-card .muted{min-height:32px}
 
 .flashcard-controls{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 18px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface-soft)}.flashcard-controls label{display:flex;align-items:center;gap:10px;font-weight:650}.flashcard-controls select{border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:var(--surface);color:var(--text);font:inherit}.flashcard-controls small{color:var(--muted)}.lesson-content-item p{white-space:pre-line;line-height:1.75}
+
+
+/* Nova AI Teacher: file attachments and animated owl companion */
+.nova-chat-shell{position:relative;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.nova-chat-shell.is-drag-over{border:2px dashed #9874e8;box-shadow:0 0 0 5px rgba(151,116,232,.12)}
+.nova-chat-shell .chat-header .nova-avatar{width:48px;height:48px;border-radius:15px;overflow:hidden;background:linear-gradient(145deg,#8f6ce8,#c5a9ff);display:grid;place-items:center;box-shadow:0 5px 15px rgba(111,78,180,.2)}
+.nova-chat-shell .nova-avatar img{width:100%;height:100%;object-fit:cover}
+.nova-chat-shell .chat-messages{position:relative;min-height:390px;padding-bottom:150px}
+.nova-chat-shell .chat-message{position:relative;z-index:1}
+.nova-chat-shell .chat-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.nova-mascot-stage{position:absolute;right:18px;bottom:10px;width:170px;display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:0}
+.nova-mascot{width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 10px 13px rgba(93,61,140,.15));animation:nova-float 4.2s ease-in-out infinite}
+.nova-mascot-caption{font-size:10px;color:#8e7bb2;background:rgba(249,246,255,.88);border:1px solid rgba(174,151,220,.2);border-radius:20px;padding:5px 9px;white-space:nowrap;margin-top:-4px}
+.nova-sparkle{position:absolute;color:#e5b34f;animation:nova-twinkle 2.4s ease-in-out infinite}
+.sparkle-one{right:20px;top:13px;font-size:21px}.sparkle-two{left:17px;top:43px;font-size:17px;animation-delay:.8s}
+@keyframes nova-float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
+@keyframes nova-twinkle{0%,100%{opacity:.35;transform:scale(.75) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(20deg)}}
+.nova-chat-compose{display:flex;align-items:flex-end;gap:9px;padding:12px 14px}
+.chat-file-input{display:none!important}
+.chat-attach-button{flex:0 0 44px;width:44px;height:44px;border:1px solid #e4dcf4;background:#f7f3ff;color:#7958bd;border-radius:13px;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.chat-attach-button:hover{background:#eee6ff;transform:translateY(-1px)}
+.chat-compose-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+.chat-compose-main textarea{width:100%;min-height:44px;max-height:140px;resize:vertical;border:1px solid #ded6ef;border-radius:12px;padding:12px 14px;font:inherit;color:#302a3b;background:#fff;outline:none}
+.chat-compose-main textarea:focus{border-color:#9a7be0;box-shadow:0 0 0 3px rgba(154,123,224,.12)}
+.chat-send-button{min-height:44px;white-space:nowrap}
+.chat-attachment-list{display:flex;gap:6px;flex-wrap:wrap}
+.chat-attachment-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:5px 9px;border:1px solid #e6def3;background:#faf8ff;border-radius:9px;color:#66518e;font-size:11px}
+.chat-attachment-chip button{border:0;background:transparent;color:#8c78af;font-size:17px;cursor:pointer;padding:0 2px}
+.chat-compose-hint{padding:0 17px 7px;color:#9a91a9;font-size:10px}
+.chat-drop-overlay{position:absolute;inset:0;z-index:5;background:rgba(246,241,255,.9);backdrop-filter:blur(4px);display:grid;place-items:center;text-align:center;border:2px dashed #9874e8;border-radius:18px;color:#6445a1}
+.chat-drop-overlay div{display:flex;flex-direction:column;gap:7px}.chat-drop-overlay b{font-size:20px}.chat-drop-overlay small{font-size:12px}
+@media(max-width:700px){.nova-mascot-stage{right:4px;width:112px;opacity:.72}.nova-mascot{width:105px;height:105px}.nova-mascot-caption{font-size:8px}.nova-chat-shell .chat-messages{padding-bottom:115px}.nova-chat-compose{gap:6px;padding:9px}.chat-attach-button{width:38px;height:42px;flex-basis:38px}.chat-send-button{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){.nova-mascot,.nova-sparkle{animation:none}}
