@@ -28,13 +28,14 @@ function curriculumPrompt(course: Row, existing: string[]) {
 }
 
 function contentPrompt(subject: Row, courseName: string) {
-  return "Create original, accurate, student-friendly StudySpace learning material for subject " + subject.name +
-    " in program " + courseName + ". Subject description: " + (subject.description || "Use the standard introductory scope of this discipline.") +
-    ". Return valid JSON only with this shape: " +
-    "{\"lessons\":[{\"title\":\"specific topic\",\"body\":\"180-220 words: learning outcomes, clear explanation, worked/practical example, common misconception, self-check prompt\"}]," +
-    "\"quiz\":[[\"Question?\",[\"A\",\"B\",\"C\",\"D\"],0,\"Why the answer is correct.\"]]," +
-    "\"cards\":[[\"Short recall question\",\"Accurate concise answer\"]]}." +
-    " Create exactly 3 sequential lessons, 6 multiple-choice questions with exactly 4 options and a correct zero-based index, and 8 flashcards. Questions must test the lessons, avoid ambiguity, distribute correct positions, and belong to this subject. No filler, unrelated concepts, fabricated university policies, or copied textbook passages. Appropriate for senior high and undergraduate learners.";
+  return "Create a university-quality, subject-specific study pack. Subject: " + subject.name + ". Program: " + courseName + ". Category: " + (subject.category || "Not specified") + ". Catalog description: " + (subject.description || "Use the established scope of this academic subject.") + ". " +
+    "Every lesson, quiz question, answer, and flashcard must teach THIS subject, not generic study skills, teaching methods, learning objectives, assessment, motivation, reflection, or unrelated concepts. Identify the discipline actual syllabus scope and core concepts. Build a coherent introductory sequence from foundations to applications. " +
+    "Use precise discipline vocabulary, authentic examples, and Philippine or local contexts where appropriate. Never fabricate University of Mindanao course requirements or claim this is an official prospectus. " +
+    "For general education subjects teach the named field: Rizal = Philippine colonial history, biography, writings, reform, nationalism and RA 1425; Art Appreciation = elements and principles of art, media, forms, movements, cultural context and interpretation; Ethics = moral frameworks, reasoning, dilemmas and professional/civic applications; Mathematics in the Modern World = patterns, logic, consumer math, data, networks and decision-making; Readings in Philippine History = primary sources, historiography, evidence and Philippine historical periods; The Contemporary World = globalization, institutions, migration, environment and global inequalities; Purposive Communication = audience, purpose, genres and academic/professional communication; Understanding the Self = philosophical, psychological, sociological and cultural perspectives; Science Technology and Society = scientific change, technology, ethics, environment and society; PE = movement, fitness concepts, skill development and safe participation; NSTP = citizenship, community engagement, civic welfare and program-specific learning. " +
+    "For program specializations, fit the program and catalog description exactly. Do not use generic cross-course filler. " +
+    "Do not write placeholder phrases like this idea is useful because, check the context assumptions evidence, or describe analyze or solve problems in this subject. All five lesson titles must be different and concrete. Each body explains an actual topic with definitions, key ideas, applied examples, misconceptions and recap. Distinguish established facts from interpretations. " +
+    "Return JSON only: {\"lessons\":[{\"title\":\"specific topic\",\"body\":\"Complete 140-190 word subject-specific lesson with outcome, explanation, application, misconception and recap.\"}],\"quiz\":[[\"Question?\",[\"A\",\"B\",\"C\",\"D\"],0,\"Explanation.\"]],\"cards\":[[\"Recall question\",\"Accurate answer\"]]}. " +
+    "Create exactly 5 lessons, 20 four-option MCQs with zero-based correct answer indices, and 30 flashcards. Quiz questions must cover all lessons, use plausible distractors and distribute correct indices. Flashcards cover definitions, concepts, examples and applications. No duplicate questions."; 
 }
 
 export async function POST(req: NextRequest) {
@@ -110,9 +111,11 @@ export async function POST(req: NextRequest) {
         const courseRow = (mapping || []).find((m: any) => m.subject_id === subject.id);
         const { data: course } = await db.from("course_catalog").select("name").eq("id", courseRow?.course_id || "").maybeSingle();
         const pack = await generate(apiKey, contentPrompt(subject, course?.name || "General studies"), 6500);
-        if (!Array.isArray(pack.lessons) || !Array.isArray(pack.quiz) || !Array.isArray(pack.cards)) throw new Error("Generated content did not match the required format.");
+        if (!Array.isArray(pack.lessons) || pack.lessons.length < 5 || !Array.isArray(pack.quiz) || pack.quiz.length < 20 || !Array.isArray(pack.cards) || pack.cards.length < 30) throw new Error("Generated content was incomplete. Retry this subject.");
+        const allText = pack.lessons.map((x: any) => String(x.title || "") + " " + String(x.body || "")).join(" ").toLowerCase();
+        if (["learning objective", "formative assessment", "curriculum alignment", "this idea is useful because", "check the context, assumptions"].some((phrase) => allText.includes(phrase)) && !["assessment of learning", "curriculum development", "educational psychology"].includes(subject.name.toLowerCase())) throw new Error("Generated pack contained unrelated generic education material. Retry this subject.");
         const content = {
-          lessons: pack.lessons.slice(0, 3), quiz: pack.quiz.slice(0, 6), cards: pack.cards.slice(0, 8),
+          lessons: pack.lessons.slice(0, 5), quiz: pack.quiz.slice(0, 20), cards: pack.cards.slice(0, 30),
           studyGuide: { level: "Introductory to intermediate", course: course?.name || "General studies", subject: subject.name,
             howToStudy: ["Read each lesson and summarize it in your own words.", "Work through examples and self-check prompts.", "Use flashcards for active recall.", "Take the quiz and review each explanation."],
             assessmentNote: "Original StudySpace practice questions for learning; not official UM examination questions." }
