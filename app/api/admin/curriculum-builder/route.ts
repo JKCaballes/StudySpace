@@ -57,7 +57,7 @@ export async function POST(req: NextRequest) {
       const { data: course, error } = await db.from("course_catalog").select("*").eq("id", courseId).single();
       if (error || !course) return NextResponse.json({ error: "Program not found." }, { status: 404 });
       const { data: current } = await db.from("course_subject_map").select("subject_id,subject_catalog(name)").eq("course_id", courseId);
-      const existing = (current || []).map((x: any) => x.subject_catalog?.name).filter(Boolean);
+      const existing = (current || []).map((x: any) => { const subject = Array.isArray(x.subject_catalog) ? x.subject_catalog[0] : x.subject_catalog; return subject?.name; }).filter(Boolean);
       const generated = await generate(apiKey, curriculumPrompt(course, existing), 4500);
       const subjects = Array.isArray(generated.subjects) ? generated.subjects : [];
       let added = 0;
@@ -92,8 +92,10 @@ export async function POST(req: NextRequest) {
       .select("course_id,subject_id,subject_catalog(id,name,description,category)").order("year_level").limit(1000);
     if (mapError) return NextResponse.json({ error: mapError.message }, { status: 500 });
     const unique = new Map<string, Row>();
-    for (const row of mapping || []) if (row.subject_catalog?.id && !unique.has(row.subject_id))
-      unique.set(row.subject_id, { ...row.subject_catalog, course_id: row.course_id });
+    for (const row of mapping || []) {
+      const subject = Array.isArray((row as any).subject_catalog) ? (row as any).subject_catalog[0] : (row as any).subject_catalog;
+      if (subject?.id && !unique.has(row.subject_id)) unique.set(row.subject_id, { ...subject, course_id: row.course_id });
+    }
     const ids = Array.from(unique.keys());
     const { data: oldContent } = await db.from("course_content").select("subject_id,content_type").in("subject_id", ids);
     const have = new Set((oldContent || []).filter((x: any) => x.content_type === "lesson").map((x: any) => x.subject_id));
