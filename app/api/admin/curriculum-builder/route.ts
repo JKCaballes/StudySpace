@@ -108,11 +108,11 @@ export async function POST(req: NextRequest) {
       const quiz = Array.isArray(pack.quiz) ? pack.quiz : [];
       const cards = Array.isArray(pack.cards) ? pack.cards : [];
       if (lessons.length < 3 || quiz.length < 6 || cards.length < 8) return false;
-      const text = lessons.map((l: any) => String(l.title || "") + " " + String(l.body || l.content || "")).join(" ").toLowerCase();
-      const subjectId = x.subject_id;
-      const subject = unique.get(subjectId);
+      const titles = lessons.map((l: any) => String(l.title || "").toLowerCase());
+      const subject = unique.get(x.subject_id);
       const isEducationSubject = ["assessment of learning", "curriculum development", "educational psychology"].includes(String(subject?.name || "").toLowerCase());
-      const generic = ["this idea is useful because", "check the context, assumptions", "learning objective", "formative assessment", "curriculum alignment"].some((phrase) => text.includes(phrase));
+      const genericTitles = ["learning objective", "formative assessment", "curriculum alignment", "study skills", "how to study"];
+      const generic = titles.length > 0 && titles.every((title: string) => genericTitles.some((phrase) => title.includes(phrase)));
       return !generic || isEducationSubject;
     }).map((x: any) => x.subject_id));
     const force = body.force === true;
@@ -127,8 +127,8 @@ export async function POST(req: NextRequest) {
         const { data: course } = await db.from("course_catalog").select("name").eq("id", courseRow?.course_id || "").maybeSingle();
         const pack = await generate(apiKey, contentPrompt(subject, course?.name || "General studies"), 6500);
         if (!Array.isArray(pack.lessons) || pack.lessons.length < 5 || !Array.isArray(pack.quiz) || pack.quiz.length < 20 || !Array.isArray(pack.cards) || pack.cards.length < 30) throw new Error("Generated content was incomplete. Retry this subject.");
-        const allText = pack.lessons.map((x: any) => String(x.title || "") + " " + String(x.body || "")).join(" ").toLowerCase();
-        if (["learning objective", "formative assessment", "curriculum alignment", "this idea is useful because", "check the context, assumptions"].some((phrase) => allText.includes(phrase)) && !["assessment of learning", "curriculum development", "educational psychology"].includes(subject.name.toLowerCase())) throw new Error("Generated pack contained unrelated generic education material. Retry this subject.");
+        const generatedTitles = pack.lessons.map((x: any) => String(x.title || "").toLowerCase());
+        if (generatedTitles.every((title: string) => ["learning objective", "formative assessment", "curriculum alignment", "study skills", "how to study"].some((phrase) => title.includes(phrase)))) throw new Error("Generated lesson titles were generic rather than subject-specific. Retry this subject.");
         const content = {
           lessons: pack.lessons.slice(0, 5), quiz: pack.quiz.slice(0, 20), cards: pack.cards.slice(0, 30),
           studyGuide: { level: "Introductory to intermediate", course: course?.name || "General studies", subject: subject.name,
