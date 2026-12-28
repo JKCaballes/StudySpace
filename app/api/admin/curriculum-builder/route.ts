@@ -57,7 +57,8 @@ export async function POST(req: NextRequest) {
       const courseId = String(body.courseId || "");
       const { data: course, error } = await db.from("course_catalog").select("*").eq("id", courseId).single();
       if (error || !course) return NextResponse.json({ error: "Program not found." }, { status: 404 });
-      const { data: priorBuild } = await db.from("course_subject_map").select("id").eq("course_id", courseId).eq("placement_basis", "StudySpace AI-assisted suggested sequence; not an official UM prospectus").limit(1);\n      if (priorBuild?.length) return NextResponse.json({ ok: true, course: course.name, added: 0, skipped: true, message: "Suggested curriculum was already generated for this program." });\n      const { data: current } = await db.from("course_subject_map").select("subject_id,subject_catalog(name)").eq("course_id", courseId);
+      const { data: priorBuild } = await db.from("course_subject_map").select("id").eq("course_id", courseId).eq("placement_basis", "StudySpace AI-assisted suggested sequence; not an official UM prospectus").limit(1);
+      if (priorBuild?.length) return NextResponse.json({ ok: true, course: course.name, added: 0, skipped: true, message: "Suggested curriculum was already generated for this program." });\n      const { data: current } = await db.from("course_subject_map").select("subject_id,subject_catalog(name)").eq("course_id", courseId);
       const existing = (current || []).map((x: any) => { const subject = Array.isArray(x.subject_catalog) ? x.subject_catalog[0] : x.subject_catalog; return subject?.name; }).filter(Boolean);
       const generated = await generate(apiKey, curriculumPrompt(course, existing), 4500);
       const subjects = Array.isArray(generated.subjects) ? generated.subjects : [];
@@ -102,7 +103,7 @@ export async function POST(req: NextRequest) {
     const have = new Set((oldContent || []).filter((x: any) => x.content_type === "lesson").map((x: any) => x.subject_id));
     const force = body.force === true;
     const skipIds = new Set(Array.isArray(body.skipSubjectIds) ? body.skipSubjectIds.map(String) : []);
-    const batch = Array.from(unique.values()).filter((s: any) => !skipIds.has(s.id) && (force || !have.has(s.id))).slice(0, 2);
+    const batch = Array.from(unique.values()).filter((s: any) => !skipIds.has(s.id) && (force || !have.has(s.id))).slice(0, 1);
     if (!batch.length) return NextResponse.json({ ok: true, processed: 0, remaining: 0, message: "All mapped subjects already have learning packs." });
     let processed = 0;
     const errors: string[] = [];
