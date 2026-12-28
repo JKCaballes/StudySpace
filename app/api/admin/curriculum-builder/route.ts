@@ -125,7 +125,7 @@ export async function POST(req: NextRequest) {
       } catch (e: any) { errors.push(subject.name + ": " + (e?.message || "generation failed")); }
     }
     const completed = new Set([...have, ...batch.filter((s: any) => !errors.some((e) => e.startsWith(s.name + ":"))).map((s: any) => s.id)]);
-    return NextResponse.json({ ok: true, processed, processedSubjectIds: batch.filter((s: any) => !errors.some((e) => e.startsWith(s.name + ":"))).map((s: any) => s.id), remaining: Math.max(0, unique.size - skipIds.size - processed), totalSubjects: unique.size, errors });
+    return NextResponse.json({ ok: true, processed, processedSubjectIds: batch.filter((s: any) => !errors.some((e) => e.startsWith(s.name + ":"))).map((s: any) => s.id), attemptedSubjectIds: batch.map((s: any) => s.id), remaining: Math.max(0, unique.size - skipIds.size - processed), totalSubjects: unique.size, errors });
   } catch (e: any) {
     return NextResponse.json({ error: e?.message || "Curriculum builder failed. Please retry." }, { status: 500 });
   }
